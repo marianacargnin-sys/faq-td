@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Ajuda · Talento Diferenciado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#122A52;
+    --navy-800:#173B6E;
+    --navy-700:#1E4785;
+    --blue-600:#2E6FE0;
+    --blue-500:#3B82F6;
+    --blue-100:#E8F0FE;
+    --cyan-500:#22B8D6;
+    --cyan-100:#E3F7FB;
+    --gold-600:#C88A2E;
+    --gold-500:#E0A83E;
+    --gold-100:#FBF0DC;
+    --ink-900:#1B2537;
+    --ink-600:#5B657A;
+    --ink-400:#8993A8;
+    --line:#E7EAF1;
+    --bg-page:#F4F6FA;
+    --bg-card:#FFFFFF;
+    --focus:#2E6FE0;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  .td-faq{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg-page);
+    color:var(--ink-900);
+    border-radius:20px;
+    padding:clamp(18px,3.5vw,32px);
+    max-width:860px;
+    margin:0 auto;
+  }
+
+  .td-hero{
+    background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-700) 100%);
+    border-radius:18px;
+    padding:26px 26px 24px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .td-hero::before{
+    content:"";
+    position:absolute;
+    top:-60px; right:-60px;
+    width:220px;height:220px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(34,184,214,.28), transparent 70%);
+  }
+  .td-hero::after{
+    content:"";
+    position:absolute;
+    bottom:-90px; left:20%;
+    width:260px;height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(224,168,62,.14), transparent 70%);
+  }
+  .td-eyebrow{
+    font-family:'Poppins',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#A9C5F5;
+    position:relative;
+    margin-bottom:8px;
+  }
+  .td-title{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:clamp(20px,3vw,26px);
+    line-height:1.2;
+    margin:0 0 6px;
+    position:relative;
+  }
+  .td-subtitle{
+    color:#C6D6F2;
+    font-size:14px;
+    line-height:1.55;
+    margin:0;
+    max-width:52ch;
+    position:relative;
+  }
+
+  .td-search{
+    position:relative;
+    margin:16px 0 14px;
+  }
+  .td-search input{
+    width:100%;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--ink-900);
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    padding:12px 16px 12px 42px;
+    outline:none;
+    box-shadow:0 1px 2px rgba(18,42,82,.04);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .td-search input::placeholder{color:var(--ink-400);}
+  .td-search input:focus{
+    border-color:var(--focus);
+    box-shadow:0 0 0 3px rgba(46,111,224,.15);
+  }
+  .td-search svg{
+    position:absolute;
+    left:16px; top:50%;
+    transform:translateY(-50%);
+    width:16px;height:16px;
+    stroke:var(--ink-400);
+    pointer-events:none;
+  }
+
+  .td-chips{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+  }
+  .td-chip{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    color:var(--navy-800);
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 14px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    transition:all .15s ease;
+  }
+  .td-chip:hover{border-color:var(--blue-500); background:var(--blue-100);}
+  .td-chip[aria-pressed="true"]{
+    color:#fff;
+    background:var(--navy-800);
+    border-color:var(--navy-800);
+  }
+  .td-chip:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+  .td-chip-dot{width:7px;height:7px;border-radius:50%; flex-shrink:0;}
+
+  .td-section{margin-bottom:14px;}
+  .td-section-head{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:4px 2px 10px;
+  }
+  .td-badge{
+    width:22px;height:22px;
+    border-radius:50%;
+    flex-shrink:0;
+  }
+  .td-section-head h3{
+    font-family:'Poppins',sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    margin:0;
+    color:var(--navy-900);
+  }
+
+  .td-card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 1px 2px rgba(18,42,82,.04);
+    overflow:hidden;
+  }
+  .td-item + .td-item{border-top:1px solid var(--line);}
+
+  .td-q{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    background:none;
+    border:none;
+    color:var(--ink-900);
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    font-weight:500;
+    text-align:left;
+    padding:14px 16px;
+    cursor:pointer;
+  }
+  .td-q:hover{background:#FAFBFD;}
+  .td-q:focus-visible{outline:2px solid var(--focus); outline-offset:-2px;}
+  .td-q-text mark{
+    background:var(--gold-100);
+    color:var(--gold-600);
+    border-radius:3px;
+    padding:0 2px;
+    font-weight:600;
+  }
+  .td-plus{
+    flex-shrink:0;
+    width:18px;height:18px;
+    position:relative;
+  }
+  .td-plus::before,.td-plus::after{
+    content:"";
+    position:absolute;
+    background:var(--ink-400);
+    transition:transform .2s ease, opacity .2s ease, background .2s ease;
+  }
+  .td-plus::before{top:8px;left:1px;right:1px;height:2px;border-radius:1px;}
+  .td-plus::after{left:8px;top:1px;bottom:1px;width:2px;border-radius:1px;}
+  .td-item[data-open="true"] .td-plus::after{transform:rotate(90deg); opacity:0;}
+  .td-item[data-open="true"] .td-plus::before{background:var(--blue-600);}
+
+  .td-a-wrap{
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows .2s ease;
+  }
+  .td-item[data-open="true"] .td-a-wrap{grid-template-rows:1fr;}
+  .td-a-inner{overflow:hidden;}
+  .td-a{
+    color:var(--ink-600);
+    font-size:13.75px;
+    line-height:1.6;
+    padding:0 16px 16px;
+    max-width:64ch;
+  }
+
+  .td-empty{
+    text-align:center;
+    padding:44px 16px;
+    color:var(--ink-400);
+    font-size:14px;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:14px;
+  }
+  .td-empty strong{display:block; color:var(--ink-600); font-weight:600; margin-bottom:4px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .td-a-wrap, .td-plus::before, .td-plus::after, .td-chip{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="td-faq" id="tdFaq">
+  <div class="td-hero">
+    <div class="td-eyebrow">Central de ajuda</div>
+    <h2 class="td-title">Dúvidas sobre o Talento Diferenciado</h2>
+    <p class="td-subtitle">Tudo sobre a Expedição Sistema Solar, a Missão Ouro, pontos, emblemas e rankings. Busque por um termo ou filtre por assunto.</p>
+  </div>
+
+  <div class="td-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="tdSearchInput" placeholder="Buscar, ex.: renovação, ranking, prova técnica..." autocomplete="off">
+  </div>
+
+  <div class="td-chips" id="tdChips" role="group" aria-label="Filtrar por assunto"></div>
+
+  <div class="td-sections" id="tdSections"></div>
+
+  <div class="td-empty" id="tdEmpty" style="display:none;">
+    <strong>Nenhuma pergunta encontrada</strong>
+    Tente outro termo ou volte para "Todos".
+  </div>
+</div>
+
+<script>
+(function(){
+  const DATA = [
+    { id:"jornada", label:"A jornada e as trilhas", accent:"navy", items:[
+      { q:"O que é o Universo IEL?", a:"É a plataforma do IEL/SC que abriga o Programa Talento Diferenciado: uma jornada espacial gamificada que desenvolve suas competências e valida seu talento para o mercado, do primeiro acesso à primeira oportunidade." },
+      { q:"Quem pode participar do Talento Diferenciado?", a:"Estudantes de cursos técnicos, de graduação e de pós-graduação, além de graduados. A participação é gratuita." },
+      { q:"O que são a Expedição e a Missão Ouro?", a:"São as duas trilhas da jornada, paralelas e independentes. A Expedição Sistema Solar desenvolve suas competências comportamentais e de carreira, missão a missão. A Missão Ouro valida seu perfil e seu domínio técnico e libera o acesso a oportunidades reais." },
+      { q:"Preciso fazer as duas?", a:"As duas contam e se complementam. A Expedição desenvolve suas competências; a Missão Ouro valida seu talento e libera a Estação Ouro, com oportunidades exclusivas para talentos validados. Os pontos das duas se somam." },
+      { q:"Posso fazer as duas ao mesmo tempo?", a:"Sim. Elas rodam em paralelo desde o primeiro acesso e não dependem uma da outra." },
+      { q:"Por onde começo?", a:"Pela Missão Terra, na Expedição, que já vem aberta. A Missão Ouro você inicia quando quiser: está disponível desde o começo." },
+    ]},
+    { id:"expedicao", label:"A Expedição", accent:"cyan", items:[
+      { q:"Como funcionam as missões?", a:"São doze, da Terra à Estação Central, cada uma com uma temática própria. Cada missão reúne cinco desafios que pontuam, mais um desafio de resgate. Os desafios partem de formatos variados, como palestras, podcasts, estudos de caso, videoaulas e desafios de lógica, sempre seguidos de um quiz que valida o aprendizado e gera os pontos. Cada desafio é feito uma única vez na temporada." },
+      { q:"O que é o desafio de resgate?", a:"É a etapa final da missão, liberada depois dos cinco desafios. Ele não pontua: serve para resgatar o Emblema da Missão e ver a transmissão que anuncia a próxima rota." },
+      { q:"Como desbloqueio a próxima missão?", a:"Quando duas condições se cumprem ao mesmo tempo: a data dela chega no calendário e você já conquistou o Emblema da Missão anterior." },
+      { q:"O que acontece se eu não terminar a Expedição na temporada?", a:"Você não conquista o Emblema da Expedição daquela temporada. O que já conquistou fica com você: os emblemas no seu perfil e a pontuação da sua carteira. A temporada seguinte traz uma nova expedição, com temática e desafios novos, e o percurso recomeça." },
+      { q:"O que é a Estação Central?", a:"É o ponto de chegada da sua Expedição: o lugar que celebra tudo que você percorreu." },
+    ]},
+    { id:"missao-ouro", label:"A Missão Ouro", accent:"gold", items:[
+      { q:"Quais são os três desafios?", a:"O Disco de Ouro, o Seu Espectro e a Certificação Técnica. Você pode cumpri-los em qualquer ordem." },
+      { q:"O que é o Disco de Ouro?", a:"É a ativação do seu perfil profissional no Portal Carreiras IEL/SC, incluindo o link do seu LinkedIn. Na primeira participação, você completa o cadastro. Nas temporadas seguintes, revisa e atualiza suas informações para concluir de novo o desafio e manter o perfil em dia." },
+      { q:"O que é o Seu Espectro?", a:"São os testes cognitivos e comportamentais que mapeiam seu perfil, feitos online na plataforma Mindsight. Você os refaz a cada temporada para manter seu mapa atualizado." },
+      { q:"Como funciona a Certificação Técnica?", a:"É a prova da sua área: 25 questões em 90 minutos, com aprovação a partir de 70% (pelo menos 18 acertos). Vale 30 pontos por acerto, até 750 no total, e você a refaz a cada temporada, sempre com uma prova nova." },
+      { q:"Posso escolher qual prova fazer?", a:"Sim, entre as provas disponíveis para a sua área de formação." },
+      { q:"Posso trocar de área na Certificação Técnica de uma temporada para outra?", a:"Sim, você escolhe a prova da sua área a cada temporada, então pode migrar se sua formação ou seu interesse mudar." },
+      { q:"Se eu não passar na prova, perco os pontos?", a:"Não. Você recebe os pontos de cada questão que acertou, mesmo sem atingir a aprovação. O que muda é que, sem aprovação, você não conclui o desafio nem ganha o Emblema de Competência daquela temporada." },
+      { q:"O que é o Emblema de Competência?", a:"É o emblema que você ganha ao ser aprovado na Certificação Técnica da sua área, por exemplo, Competências em Engenharia Mecânica. Ele é diferente do Emblema Talento Ouro: você pode conquistá-lo mesmo antes de completar os outros dois desafios, e ele fica no seu perfil como parte do seu histórico." },
+      { q:"O que ganho ao completar os três desafios?", a:"Você conquista o Emblema Talento Ouro da temporada e desbloqueia o acesso à Estação Ouro." },
+    ]},
+    { id:"talento-ouro", label:"O Emblema Talento Ouro", accent:"gold", items:[
+      { q:"O que é o Emblema Talento Ouro?", a:"É o reconhecimento de que você concluiu o ciclo de validação técnica e comportamental da Missão Ouro. Ele identifica sua validação no banco de talentos e libera o acesso à Estação Ouro, onde estão as vagas exclusivas de empresas parceiras, as oportunidades de desenvolvimento do IEL e os conteúdos exclusivos de carreira." },
+      { q:"Por quanto tempo ele vale?", a:"Da conquista até a abertura da temporada seguinte, incluindo o intervalo entre as duas. Quando a nova temporada abre, manter o emblema ativo passa a depender de renovar a Missão Ouro." },
+      { q:"Por que preciso renovar o emblema a cada temporada?", a:"Porque a validação precisa permanecer atualizada. Ao renovar a Missão Ouro, você mantém o Emblema Talento Ouro ativo e continua com acesso às vagas, às oportunidades de desenvolvimento do IEL e aos conteúdos exclusivos da Estação Ouro." },
+      { q:"O que preciso fazer para renovar?", a:"A cada temporada: atualizar os dados do seu perfil no Disco de Ouro, refazer os testes do Seu Espectro e realizar de novo a Certificação Técnica. Concluídos os três desafios, seu Emblema Talento Ouro é renovado para a temporada atual." },
+      { q:"O que acontece se eu não renovar?", a:"Seu Emblema Talento Ouro deixa de ficar ativo e você perde o acesso à Estação Ouro até concluir de novo os três desafios." },
+      { q:"O que é a Estação Ouro?", a:"É o destino da Missão Ouro: reúne o mural de vagas das empresas parceiras, as oportunidades de desenvolvimento e os conteúdos exclusivos. O acesso vale enquanto o seu emblema da temporada estiver ativo." },
+      { q:"Se eu não renovar o Emblema Talento Ouro, perco também o Emblema de Competência?", a:"Não. São emblemas diferentes. O Emblema de Competência, que você ganha ao ser aprovado na Certificação Técnica, fica permanentemente no seu histórico, mesmo que você não renove a Missão Ouro depois. Quem perde a validade sem renovação é o Emblema Talento Ouro, que é o que controla seu acesso à Estação Ouro." },
+    ]},
+    { id:"pontos", label:"Pontos e ranking", accent:"blue", items:[
+      { q:"Como ganho pontos?", a:"Nos desafios da Expedição, de 40 a 100 pontos por desafio conforme a dificuldade, e nos desafios da Missão Ouro, cada um com sua pontuação própria." },
+      { q:"Os pontos da Expedição e da Missão Ouro se somam?", a:"Sim. Todos vêm de uma origem única de pontos, que a plataforma registra em dois saldos independentes: o saldo de ranking, que define sua posição na temporada, e o saldo da carteira, que você usa para resgatar recompensas. Cada ponto conquistado entra nos dois." },
+      { q:"Como funciona o ranking?", a:"É por temporada. No fim de cada uma, o ranking se consolida e depois reinicia para a seguinte." },
+      { q:"Por que existem dois rankings da temporada?", a:"Para comparar quem está em condições parecidas. Um ranking é de estudantes de cursos técnicos e de graduação; o outro, de graduados e pós-graduandos." },
+      { q:"Em caso de empate, quem fica na frente?", a:"Quem atingiu aquela pontuação primeiro. Se dois estudantes chegam ao mesmo total, a plataforma coloca à frente quem bateu esse número mais cedo, ainda que a diferença seja de minutos." },
+      { q:"Resgatar recompensas afeta meu ranking?", a:"Não. A pontuação da carteira, usada nos resgates, é separada da pontuação do ranking. Mesmo que você troque pontos por recompensas, sua posição no ranking segue a mesma até o encerramento do ciclo." },
+    ]},
+    { id:"recompensas", label:"Recompensas", accent:"blue", items:[
+      { q:"O que posso resgatar com meus pontos?", a:"Recompensas do catálogo da plataforma. O que está disponível pode variar a cada temporada." },
+      { q:"Como resgato?", a:"Pela pontuação da sua carteira, na área de recompensas. Ela acumula entre temporadas." },
+      { q:"Meus pontos expiram?", a:"Não. A pontuação da carteira não expira: acumula e continua disponível enquanto o seu cadastro estiver ativo." },
+    ]},
+    { id:"temporada", label:"A temporada", accent:"navy", items:[
+      { q:"O que é uma temporada?", a:"É o período em que a jornada acontece, cerca de três meses. Cada temporada envolve as duas trilhas ao mesmo tempo, a Expedição e a Missão Ouro." },
+      { q:"Quantas temporadas há por ano?", a:"A partir de 2027, duas por ano, uma em cada semestre. Em 2026, há uma única temporada, de setembro a novembro." },
+      { q:"O que zera e o que continua quando a temporada acaba?", a:"O ranking reinicia e a Expedição recomeça com uma nova temática. Seus emblemas e a pontuação da sua carteira continuam com você." },
+    ]},
+    { id:"praticas", label:"Dúvidas práticas", accent:"navy", items:[
+      { q:"Posso refazer um desafio já concluído?", a:"Não durante a mesma temporada. Cada desafio é feito uma única vez por temporada." },
+      { q:"Posso refazer a prova se eu reprovar?", a:"Não na mesma temporada. Você refaz na temporada seguinte, com o limite de uma tentativa por temporada." },
+      { q:"Onde vejo meus emblemas e pontos?", a:"Na barra lateral, que reúne seus emblemas e a pontuação da sua carteira." },
+      { q:"Como meus dados são usados e compartilhados?", a:"Seus dados são protegidos conforme a LGPD. No cadastro, você registra o consentimento e sabe exatamente para qual finalidade seus dados podem ser compartilhados, incluindo o envio do seu perfil validado às empresas parceiras quando você se torna elegível a encaminhamentos." },
+      { q:"O que é o PROTALENT e ele também vale pontos?", a:"É outro programa do Universo IEL. Ele não tem mecânica de pontuação, emblemas ou rankings: é uma experiência prática no estilo bootcamp de inovação." },
+    ]},
+  ];
+
+  const ACCENTS = {
+    navy: { solid:"var(--navy-800)", soft:"var(--blue-100)" },
+    cyan: { solid:"var(--cyan-500)", soft:"var(--cyan-100)" },
+    gold: { solid:"var(--gold-500)", soft:"var(--gold-100)" },
+    blue: { solid:"var(--blue-600)", soft:"var(--blue-100)" },
+  };
+
+  const sectionsEl = document.getElementById('tdSections');
+  const chipsEl = document.getElementById('tdChips');
+  const searchEl = document.getElementById('tdSearchInput');
+  const emptyEl = document.getElementById('tdEmpty');
+
+  let activeFilter = 'all';
+  let query = '';
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function highlight(text, q){
+    if(!q) return escapeHtml(text);
+    const idx = text.toLowerCase().indexOf(q.toLowerCase());
+    if(idx === -1) return escapeHtml(text);
+    return escapeHtml(text.slice(0,idx)) + '<mark>' + escapeHtml(text.slice(idx, idx+q.length)) + '</mark>' + escapeHtml(text.slice(idx+q.length));
+  }
+
+  function buildChips(){
+    const allChip = document.createElement('button');
+    allChip.className = 'td-chip';
+    allChip.textContent = 'Todos';
+    allChip.setAttribute('aria-pressed', 'true');
+    allChip.dataset.id = 'all';
+    chipsEl.appendChild(allChip);
+
+    DATA.forEach(sec => {
+      const chip = document.createElement('button');
+      chip.className = 'td-chip';
+      chip.dataset.id = sec.id;
+      chip.setAttribute('aria-pressed', 'false');
+      const dot = document.createElement('span');
+      dot.className = 'td-chip-dot';
+      dot.style.background = ACCENTS[sec.accent].solid;
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(sec.label));
+      chipsEl.appendChild(chip);
+    });
+
+    chipsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.td-chip');
+      if(!btn) return;
+      activeFilter = btn.dataset.id;
+      [...chipsEl.children].forEach(c => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
+      render();
+    });
+  }
+
+  function buildSections(){
+    sectionsEl.innerHTML = '';
+    let anyVisible = false;
+
+    DATA.forEach(sec => {
+      if(activeFilter !== 'all' && activeFilter !== sec.id) return;
+
+      const matches = sec.items.filter(it =>
+        !query || it.q.toLowerCase().includes(query.toLowerCase()) || it.a.toLowerCase().includes(query.toLowerCase())
+      );
+      if(matches.length === 0) return;
+
+      anyVisible = true;
+      const accent = ACCENTS[sec.accent];
+
+      const secEl = document.createElement('div');
+      secEl.className = 'td-section';
+
+      const head = document.createElement('div');
+      head.className = 'td-section-head';
+      head.innerHTML = `<span class="td-badge" style="background:${accent.soft}"></span><h3>${escapeHtml(sec.label)}</h3>`;
+      secEl.appendChild(head);
+
+      const card = document.createElement('div');
+      card.className = 'td-card';
+
+      matches.forEach((it) => {
+        const item = document.createElement('div');
+        item.className = 'td-item';
+        item.dataset.open = 'false';
+
+        const qBtn = document.createElement('button');
+        qBtn.className = 'td-q';
+        qBtn.setAttribute('aria-expanded', 'false');
+        qBtn.innerHTML = `<span class="td-q-text">${highlight(it.q, query)}</span><span class="td-plus" aria-hidden="true"></span>`;
+
+        const aWrap = document.createElement('div');
+        aWrap.className = 'td-a-wrap';
+        const aInner = document.createElement('div');
+        aInner.className = 'td-a-inner';
+        const aText = document.createElement('div');
+        aText.className = 'td-a';
+        aText.innerHTML = highlight(it.a, query);
+        aInner.appendChild(aText);
+        aWrap.appendChild(aInner);
+
+        qBtn.addEventListener('click', () => {
+          const isOpen = item.dataset.open === 'true';
+          item.dataset.open = isOpen ? 'false' : 'true';
+          qBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        item.appendChild(qBtn);
+        item.appendChild(aWrap);
+        card.appendChild(item);
+
+        if(query && matches.length <= 3){
+          item.dataset.open = 'true';
+          qBtn.setAttribute('aria-expanded','true');
+        }
+      });
+
+      secEl.appendChild(card);
+      sectionsEl.appendChild(secEl);
+    });
+
+    emptyEl.style.display = anyVisible ? 'none' : 'block';
+    sectionsEl.style.display = anyVisible ? 'block' : 'none';
+  }
+
+  function render(){
+    buildSections();
+  }
+
+  searchEl.addEventListener('input', (e) => {
+    query = e.target.value.trim();
+    render();
+  });
+
+  buildChips();
+  render();
+})();
+</script>
+
+</body>
+</html>
