@@ -126,16 +126,16 @@
   }
 
   .td-chips{
-    display:grid;
-    grid-template-columns:repeat(5,max-content);
-    gap:8px 10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
     align-items:center;
     margin-bottom:20px;
   }
   .td-chip{
     font-family:'Inter',sans-serif;
     font-weight:600;
-    font-size:12px;
+    font-size:12.5px;
     color:var(--navy-800);
     background:var(--bg-card);
     border:1px solid var(--line);
@@ -172,10 +172,9 @@
   }
   .td-section-head h3{
     font-family:'Poppins',sans-serif;
-    font-size:16px;
-    font-weight:700;
-    line-height:1.3;
-    letter-spacing:-.01em;
+    font-size:13.75px;
+    font-weight:600;
+    line-height:1.35;
     margin:0;
     color:#134391;
   }
@@ -256,15 +255,6 @@
   }
   .td-empty strong{display:block; color:var(--ink-600); font-weight:600; margin-bottom:4px;}
 
-
-  @media (max-width:760px){
-    .td-chips{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce){
     .td-a-wrap, .td-plus::before, .td-plus::after, .td-chip{transition:none;}
   }
@@ -297,7 +287,7 @@
 <script>
 (function(){
   const DATA = [
-    { id:"jornada", label:"A jornada e as trilhas", accent:"navy", items:[
+    { id:"jornada", label:"A jornada e as trilhas", filterLabel:"Jornada e trilhas", accent:"navy", items:[
       { q:"O que é o Universo IEL?", a:"É a plataforma do IEL/SC que abriga o Programa Talento Diferenciado: uma jornada espacial gamificada que desenvolve suas competências e valida seu talento para o mercado, do primeiro acesso à primeira oportunidade." },
       { q:"Quem pode participar do Talento Diferenciado?", a:"Estudantes de cursos técnicos, de graduação e de pós-graduação, além de graduados. A participação é gratuita." },
       { q:"O que são a Expedição e a Missão Ouro?", a:"São as duas trilhas da jornada, paralelas e independentes. A Expedição Sistema Solar desenvolve suas competências comportamentais e de carreira, missão a missão. A Missão Ouro valida seu perfil e seu domínio técnico e libera o acesso a oportunidades reais." },
@@ -305,14 +295,14 @@
       { q:"Posso fazer as duas ao mesmo tempo?", a:"Sim. Elas rodam em paralelo desde o primeiro acesso e não dependem uma da outra." },
       { q:"Por onde começo?", a:"Pela Missão Terra, na Expedição, que já vem aberta. A Missão Ouro você inicia quando quiser: está disponível desde o começo." },
     ]},
-    { id:"expedicao", label:"A Expedição", accent:"cyan", items:[
+    { id:"expedicao", label:"A Expedição", filterLabel:"Expedição", accent:"cyan", items:[
       { q:"Como funcionam as missões?", a:"São doze, da Terra à Estação Central, cada uma com uma temática própria. Cada missão reúne cinco desafios que pontuam, mais um desafio de resgate. Os desafios partem de formatos variados, como palestras, podcasts, estudos de caso, videoaulas e desafios de lógica, sempre seguidos de um quiz que valida o aprendizado e gera os pontos. Cada desafio é feito uma única vez na temporada." },
       { q:"O que é o desafio de resgate?", a:"É a etapa final da missão, liberada depois dos cinco desafios. Ele não pontua: serve para resgatar o Emblema da Missão e ver a transmissão que anuncia a próxima rota." },
       { q:"Como desbloqueio a próxima missão?", a:"Quando duas condições se cumprem ao mesmo tempo: a data dela chega no calendário e você já conquistou o Emblema da Missão anterior." },
       { q:"O que acontece se eu não terminar a Expedição na temporada?", a:"Você não conquista o Emblema da Expedição daquela temporada. O que já conquistou fica com você: os emblemas no seu perfil e a pontuação da sua carteira. A temporada seguinte traz uma nova expedição, com temática e desafios novos, e o percurso recomeça." },
       { q:"O que é a Estação Central?", a:"É o ponto de chegada da sua Expedição: o lugar que celebra tudo que você percorreu." },
     ]},
-    { id:"missao-ouro", label:"A Missão Ouro", accent:"gold", items:[
+    { id:"missao-ouro", label:"A Missão Ouro", filterLabel:"Missão Ouro", accent:"gold", items:[
       { q:"Quais são os três desafios?", a:"O Disco de Ouro, o Seu Espectro e a Certificação Técnica. Você pode cumpri-los em qualquer ordem." },
       { q:"O que é o Disco de Ouro?", a:"É a ativação do seu perfil profissional no Portal Carreiras IEL/SC, incluindo o link do seu LinkedIn. Na primeira participação, você completa o cadastro. Nas temporadas seguintes, revisa e atualiza suas informações para concluir de novo o desafio e manter o perfil em dia." },
       { q:"O que é o Seu Espectro?", a:"São os testes cognitivos e comportamentais que mapeiam seu perfil, feitos online na plataforma Mindsight. Você os refaz a cada temporada para manter seu mapa atualizado." },
@@ -323,7 +313,7 @@
       { q:"O que é o Emblema de Competência?", a:"É o emblema que você ganha ao ser aprovado na Certificação Técnica da sua área, por exemplo, Competências em Engenharia Mecânica. Ele é diferente do Emblema Talento Ouro: você pode conquistá-lo mesmo antes de completar os outros dois desafios, e ele fica no seu perfil como parte do seu histórico." },
       { q:"O que ganho ao completar os três desafios?", a:"Você conquista o Emblema Talento Ouro da temporada e desbloqueia o acesso à Estação Ouro." },
     ]},
-    { id:"talento-ouro", label:"O Emblema Talento Ouro", accent:"gold", items:[
+    { id:"talento-ouro", label:"O Emblema Talento Ouro", filterLabel:"Talento Ouro", accent:"gold", items:[
       { q:"O que é o Emblema Talento Ouro?", a:"É o reconhecimento de que você concluiu o ciclo de validação técnica e comportamental da Missão Ouro. Ele identifica sua validação no banco de talentos e libera o acesso à Estação Ouro, onde estão as vagas exclusivas de empresas parceiras, as oportunidades de desenvolvimento do IEL e os conteúdos exclusivos de carreira." },
       { q:"Por quanto tempo ele vale?", a:"Da conquista até a abertura da temporada seguinte, incluindo o intervalo entre as duas. Quando a nova temporada abre, manter o emblema ativo passa a depender de renovar a Missão Ouro." },
       { q:"Por que preciso renovar o emblema a cada temporada?", a:"Porque a validação precisa permanecer atualizada. Ao renovar a Missão Ouro, você mantém o Emblema Talento Ouro ativo e continua com acesso às vagas, às oportunidades de desenvolvimento do IEL e aos conteúdos exclusivos da Estação Ouro." },
@@ -332,7 +322,7 @@
       { q:"O que é a Estação Ouro?", a:"É o destino da Missão Ouro: reúne o mural de vagas das empresas parceiras, as oportunidades de desenvolvimento e os conteúdos exclusivos. O acesso vale enquanto o seu emblema da temporada estiver ativo." },
       { q:"Se eu não renovar o Emblema Talento Ouro, perco também o Emblema de Competência?", a:"Não. São emblemas diferentes. O Emblema de Competência, que você ganha ao ser aprovado na Certificação Técnica, fica permanentemente no seu histórico, mesmo que você não renove a Missão Ouro depois. Quem perde a validade sem renovação é o Emblema Talento Ouro, que é o que controla seu acesso à Estação Ouro." },
     ]},
-    { id:"pontos", label:"Pontos e ranking", accent:"blue", items:[
+    { id:"pontos", label:"Pontos e ranking", filterLabel:"Pontos e ranking", accent:"blue", items:[
       { q:"Como ganho pontos?", a:"Nos desafios da Expedição, de 40 a 100 pontos por desafio conforme a dificuldade, e nos desafios da Missão Ouro, cada um com sua pontuação própria." },
       { q:"Os pontos da Expedição e da Missão Ouro se somam?", a:"Sim. Todos vêm de uma origem única de pontos, que a plataforma registra em dois saldos independentes: o saldo de ranking, que define sua posição na temporada, e o saldo da carteira, que você usa para resgatar recompensas. Cada ponto conquistado entra nos dois." },
       { q:"Como funciona o ranking?", a:"É por temporada. No fim de cada uma, o ranking se consolida e depois reinicia para a seguinte." },
@@ -340,17 +330,17 @@
       { q:"Em caso de empate, quem fica na frente?", a:"Quem atingiu aquela pontuação primeiro. Se dois estudantes chegam ao mesmo total, a plataforma coloca à frente quem bateu esse número mais cedo, ainda que a diferença seja de minutos." },
       { q:"Resgatar recompensas afeta meu ranking?", a:"Não. A pontuação da carteira, usada nos resgates, é separada da pontuação do ranking. Mesmo que você troque pontos por recompensas, sua posição no ranking segue a mesma até o encerramento do ciclo." },
     ]},
-    { id:"recompensas", label:"Recompensas", accent:"blue", items:[
+    { id:"recompensas", label:"Recompensas", filterLabel:"Recompensas", accent:"blue", items:[
       { q:"O que posso resgatar com meus pontos?", a:"Recompensas do catálogo da plataforma. O que está disponível pode variar a cada temporada." },
       { q:"Como resgato?", a:"Pela pontuação da sua carteira, na área de recompensas. Ela acumula entre temporadas." },
       { q:"Meus pontos expiram?", a:"Não. A pontuação da carteira não expira: acumula e continua disponível enquanto o seu cadastro estiver ativo." },
     ]},
-    { id:"temporada", label:"A temporada", accent:"navy", items:[
+    { id:"temporada", label:"A temporada", filterLabel:"Temporada", accent:"navy", items:[
       { q:"O que é uma temporada?", a:"É o período em que a jornada acontece, cerca de três meses. Cada temporada envolve as duas trilhas ao mesmo tempo, a Expedição e a Missão Ouro." },
       { q:"Quantas temporadas há por ano?", a:"A partir de 2027, duas por ano, uma em cada semestre. Em 2026, há uma única temporada, de setembro a novembro." },
       { q:"O que zera e o que continua quando a temporada acaba?", a:"O ranking reinicia e a Expedição recomeça com uma nova temática. Seus emblemas e a pontuação da sua carteira continuam com você." },
     ]},
-    { id:"praticas", label:"Dúvidas práticas", accent:"navy", items:[
+    { id:"praticas", label:"Dúvidas práticas", filterLabel:"Dúvidas práticas", accent:"navy", items:[
       { q:"Posso refazer um desafio já concluído?", a:"Não durante a mesma temporada. Cada desafio é feito uma única vez por temporada." },
       { q:"Posso refazer a prova se eu reprovar?", a:"Não na mesma temporada. Você refaz na temporada seguinte, com o limite de uma tentativa por temporada." },
       { q:"Onde vejo meus emblemas e pontos?", a:"Na barra lateral, que reúne seus emblemas e a pontuação da sua carteira." },
@@ -402,7 +392,7 @@
       dot.className = 'td-chip-dot';
       dot.style.background = ACCENTS[sec.accent].solid;
       chip.appendChild(dot);
-      chip.appendChild(document.createTextNode(sec.label));
+      chip.appendChild(document.createTextNode(sec.filterLabel || sec.label));
       chipsEl.appendChild(chip);
     });
 
